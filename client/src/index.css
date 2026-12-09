@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-slate-700 antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-navy; }
+}
+
+/* ------------------------------------------------------------------
+   Reusable utility classes (used by the ui/ components)
+------------------------------------------------------------------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold
+           transition duration-200 focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary { @apply btn bg-brand-500 text-white shadow-md shadow-brand-500/25 hover:bg-brand-700 focus-visible:ring-brand-200; }
+  .btn-outline { @apply btn border-2 border-brand-500 text-brand-500 hover:bg-brand-50 focus-visible:ring-brand-100; }
+  .btn-ghost   { @apply btn text-navy hover:bg-brand-50; }
+  .btn-navy    { @apply btn bg-navy text-white hover:bg-navy-light focus-visible:ring-slate-300; }
+  .btn-success { @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-200; }
+  .btn-danger  { @apply btn border-2 border-red-200 bg-white text-red-600 hover:bg-red-50 focus-visible:ring-red-100; }
+
+  .card { @apply rounded-2xl border border-brand-100/70 bg-white shadow-soft; }
+
+  .label { @apply mb-1.5 block text-sm font-semibold text-navy; }
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-2.5 text-sm text-navy
+           placeholder:text-slate-400 transition focus:border-brand-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100;
+  }
+  .input-error { @apply border-red-400 bg-red-50/40 focus:border-red-400 focus:ring-red-100; }
+
+  .section-eyebrow { @apply text-xs font-bold uppercase tracking-[0.2em] text-brand-500; }
+}
+
+/* ------------------------------------------------------------------
+   Login / signup flip card (kept from the original login page)
+------------------------------------------------------------------- */
+.flip-scene { perspective: 1600px; }
+.flip-card { transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(.2,.8,.2,1); }
+.flip-card.is-flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* Logo heart shape from the original navbar */
+.logo-drop { border-radius: 50% 50% 50% 6px; transform: rotate(-45deg); }
+.logo-drop > * { transform: rotate(45deg); }
+
+/* Thin scrollbars inside dropdowns */
+.thin-scroll::-webkit-scrollbar { width: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: #f3a9ae; border-radius: 9999px; }

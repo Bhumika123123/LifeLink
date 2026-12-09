@@ -239,3 +239,5 @@ LifeLink/
 | `alert()` / `confirm()` | `ToastContext`, `ConfirmModal` |
 
 New pieces that connect the roles: donor matching, donors accepting emergencies, hospitals completing them, notifications, and profile photos.
+
+> Note: Ensure all environment variables in `.env` are configured before running the server.

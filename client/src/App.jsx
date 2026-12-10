@@ -1,3 +1,4 @@
+// Role-based routing configuration for LifeLink application
 import { Route, Routes } from "react-router-dom";
 import PublicLayout from "./layouts/PublicLayout";
 import DashboardLayout from "./layouts/DashboardLayout";

@@ -1,3 +1,7 @@
+/**
+ * Global Authentication Context to manage user session, JWT token, and role-based access
+ */
+
 import { useNavigate } from "react-router-dom";
 import SignupForm from "../components/auth/SignupForm";
 import LoginForm from "../components/auth/LoginForm";
